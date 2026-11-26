@@ -1,0 +1,166 @@
+import { useState } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  MonitorDown,
+  Smartphone,
+  Terminal,
+} from 'lucide-react';
+import type { ReleaseInfo } from '../hooks/useLatestRelease';
+import type { SiteContent } from '../types/content';
+
+interface InstallSectionProps {
+  content: SiteContent;
+  release: ReleaseInfo;
+}
+
+type InstallTab = 'docker' | 'local' | 'source';
+
+export function InstallSection({ content, release }: InstallSectionProps) {
+  const [activeTab, setActiveTab] = useState<InstallTab>('docker');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { install } = content;
+
+  const activeConfig = install.tabs[activeTab];
+
+  const handleCopy = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === id ? null : current));
+      }, 1800);
+    } catch {
+      // Clipboard blocked in restricted contexts
+    }
+  };
+
+  return (
+    <section id="install" className="section">
+      <div className="container">
+        <div className="section-header reveal-on-scroll">
+          <div className="section-eyebrow">
+            <span className="section-index">{install.index}</span>
+            <span>{install.eyebrow}</span>
+          </div>
+          <h2 className="section-title">{install.title}</h2>
+          <p className="section-lead">{install.lead}</p>
+        </div>
+
+        <div className="install-grid reveal-on-scroll">
+          <aside className="release-panel">
+            <div className="release-meta-line">
+              <span className="version-pill">{release.version}</span>
+              <span>{release.publishedAt}</span>
+              <span>·</span>
+              <a href={release.releaseUrl} target="_blank" rel="noreferrer">
+                {install.releaseNotesLink}
+              </a>
+            </div>
+
+            <div className="download-stack">
+              <a
+                href={release.windowsRunnerUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                  <MonitorDown size={18} strokeWidth={2.1} />
+                  <span>{install.downloadRunner}</span>
+                </span>
+                <Download size={16} />
+              </a>
+
+              <a
+                href={release.androidApkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary"
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                  <Smartphone size={18} strokeWidth={2} />
+                  <span>{install.downloadAndroid}</span>
+                </span>
+                <Download size={16} />
+              </a>
+            </div>
+
+            <p className="checksum-note">{install.checksumNote}</p>
+
+            <a
+              href="https://github.com/xiaoran7/agenthub/releases"
+              target="_blank"
+              rel="noreferrer"
+              className="all-releases-link"
+            >
+              <span>{install.allAssetsLink}</span>
+              <ArrowUpRight size={15} />
+            </a>
+          </aside>
+
+          <div className="install-steps-panel">
+            <div className="segmented-tabs" role="tablist" aria-label={install.eyebrow}>
+              {(['docker', 'local', 'source'] as InstallTab[]).map((tabId) => (
+                <button
+                  key={tabId}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tabId}
+                  className="seg-tab"
+                  onClick={() => setActiveTab(tabId)}
+                >
+                  <Terminal size={15} strokeWidth={2} />
+                  <span>{install.tabs[tabId].label}</span>
+                </button>
+              ))}
+            </div>
+
+            <p className="install-tab-desc">
+              <strong style={{ color: 'var(--accent)', marginRight: 8 }}>{activeConfig.badge}</strong>
+              {activeConfig.description}
+            </p>
+
+            <ol className="step-list">
+              {activeConfig.steps.map((item) => {
+                const copyKey = `${activeTab}-${item.step}`;
+                const isCopied = copiedId === copyKey;
+                return (
+                  <li key={copyKey} className="step-card">
+                    <div className="step-head">
+                      <span className="step-num">{item.step}</span>
+                      <h3>{item.title}</h3>
+                    </div>
+                    <p className="step-note">{item.note}</p>
+                    {item.command && (
+                      <div className="code-box">
+                        <div className="code-box-head">
+                          <span className="code-box-lang">shell</span>
+                          <button
+                            type="button"
+                            className="copy-btn"
+                            onClick={() => void handleCopy(copyKey, item.command!)}
+                          >
+                            {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                            <span>{isCopied ? install.copiedLabel : install.copyLabel}</span>
+                          </button>
+                        </div>
+                        <div className="code-box-scroll">
+                          <pre>
+                            <code>{item.command}</code>
+                          </pre>
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

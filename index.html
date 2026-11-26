@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <script>
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        if (stored === 'dark' || stored === 'light' || stored === 'light dark') {
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', stored);
+        }
+      } catch (_) {}
+    </script>
+    <title>AgentHub — Continue Your Official AI Coding Agents From Anywhere</title>
+    <meta
+      name="description"
+      content="AgentHub is the open-source, self-hosted remote continuation and control plane for Claude Code, OpenAI Codex, Antigravity, and ACP agents. Single-binary Rust runner, zero inbound ports, Web PWA & native Android."
+    />
+    <meta property="og:title" content="AgentHub — Remote Control Plane for Official AI Coding Agents" />
+    <meta
+      property="og:description"
+      content="Continue Claude Code, Codex, Antigravity, and ACP plugins from any browser or Android phone. Outbound-only TLS/WSS, zero API keys uploaded, MIT licensed."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="./icons/agenthub-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

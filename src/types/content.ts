@@ -1,0 +1,251 @@
+export type Locale = 'en' | 'zh';
+export type ThemeMode = 'light' | 'dark';
+
+export interface ShowcaseImage {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  tag: string;
+  width: number;
+  height: number;
+  kind: 'desktop' | 'mobile' | 'runner' | 'card';
+}
+
+export interface SiteContent {
+  meta: {
+    title: string;
+    description: string;
+  };
+  nav: {
+    howItWorks: string;
+    features: string;
+    showcase: string;
+    security: string;
+    faq: string;
+    github: string;
+    getStarted: string;
+    toggleMenu: string;
+    switchToDark: string;
+    switchToLight: string;
+    languageLabel: string;
+  };
+  hero: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    headlineSuffix: string;
+    lead: string;
+    prereqPrefix: string;
+    prereqLink: string;
+    prereqSuffix: string;
+    primaryCta: string;
+    secondaryCta: string;
+    supportedLabel: string;
+    acpNote: string;
+    stage: {
+      hostLabel: string;
+      statusLive: string;
+      statusApproved: string;
+      statusDenied: string;
+      statusStopped: string;
+      workspaceBadge: string;
+      userPrompt: string;
+      thinkingSummary: string;
+      assistantReply: string;
+      diffFile: string;
+      diffStatusPending: string;
+      diffStatusDone: string;
+      approvalApp: string;
+      approvalTitle: string;
+      approvalCommand: string;
+      approvalMeta: string;
+      btnApprove: string;
+      btnDeny: string;
+      btnStop: string;
+      btnReset: string;
+      approvedReceipt: string;
+      deniedReceipt: string;
+      stoppedReceipt: string;
+      tryHint: string;
+    };
+  };
+  metrics: Array<{
+    value: string;
+    label: string;
+    detail: string;
+  }>;
+  topology: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    nodes: {
+      workstation: {
+        badge: string;
+        title: string;
+        subtitle: string;
+        bullets: string[];
+      };
+      gateway: {
+        badge: string;
+        title: string;
+        subtitle: string;
+        bullets: string[];
+      };
+      clients: {
+        badge: string;
+        title: string;
+        subtitle: string;
+        bullets: string[];
+      };
+    };
+    linkOutboundTop: string;
+    linkOutboundBottom: string;
+    linkClientsTop: string;
+    linkClientsBottom: string;
+    pillars: Array<{
+      title: string;
+      body: string;
+    }>;
+  };
+  features: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    primaryCard: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      items: Array<{
+        title: string;
+        body: string;
+      }>;
+    };
+    sideCards: Array<{
+      badge?: string;
+      title: string;
+      body: string;
+      pill?: string;
+    }>;
+  };
+  showcase: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    inspectHint: string;
+    closeLightbox: string;
+    prevImage: string;
+    nextImage: string;
+    themeCompareLabel: string;
+    themeMint: string;
+    themeForest: string;
+    tabs: {
+      web: {
+        label: string;
+        summary: string;
+      };
+      android: {
+        label: string;
+        summary: string;
+      };
+      runner: {
+        label: string;
+        summary: string;
+      };
+    };
+    images: {
+      webDesktop: ShowcaseImage;
+      webMobileLight: ShowcaseImage;
+      webMobileDark: ShowcaseImage;
+      webDiffCard: ShowcaseImage;
+      androidSessions: ShowcaseImage;
+      androidChat: ShowcaseImage;
+      androidTools: ShowcaseImage;
+      androidNewSession: ShowcaseImage;
+      runnerAgents: ShowcaseImage;
+      runnerUsage: ShowcaseImage;
+    };
+  };
+  security: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    honestyNote: string;
+    items: Array<{
+      title: string;
+      body: string;
+    }>;
+  };
+  faq: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    items: Array<{
+      q: string;
+      a: string;
+    }>;
+  };
+  install: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    latestReleaseLabel: string;
+    releaseNotesLink: string;
+    downloadAndroid: string;
+    downloadRunner: string;
+    allAssetsLink: string;
+    checksumNote: string;
+    copyLabel: string;
+    copiedLabel: string;
+    tabs: {
+      docker: {
+        label: string;
+        badge: string;
+        description: string;
+        steps: Array<{
+          step: string;
+          title: string;
+          note: string;
+          command?: string;
+        }>;
+      };
+      local: {
+        label: string;
+        badge: string;
+        description: string;
+        steps: Array<{
+          step: string;
+          title: string;
+          note: string;
+          command?: string;
+        }>;
+      };
+      source: {
+        label: string;
+        badge: string;
+        description: string;
+        steps: Array<{
+          step: string;
+          title: string;
+          note: string;
+          command?: string;
+        }>;
+      };
+    };
+  };
+  footer: {
+    tagline: string;
+    attributionPrefix: string;
+    copyright: string;
+    links: Array<{
+      label: string;
+      href: string;
+    }>;
+  };
+}
