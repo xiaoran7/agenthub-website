@@ -63,7 +63,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               <a
                 href="https://github.com/xiaoran7/agenthub/blob/main/docs/ARCHITECTURE.md"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 {hero.prereqLink}
               </a>
@@ -78,7 +78,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               <a
                 href="https://github.com/xiaoran7/agenthub"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-secondary"
               >
                 <Github size={17} strokeWidth={2} />
@@ -108,7 +108,8 @@ export function HeroSection({ content }: HeroSectionProps) {
                   <span>{stage.hostLabel}</span>
                 </div>
                 <span className="stage-status" data-state={approvalState}>
-                  {statusText}
+                  <span className="stage-status-dot" aria-hidden="true" />
+                  <span>{statusText}</span>
                 </span>
               </div>
 

@@ -1,59 +1,55 @@
 /* ==========================================================================
    AgentHub Editorial Design Tokens — Mint Light (Default) & Forest Dark
-   Backed by native CSS color-scheme + light-dark() synchronized with <meta>
+   Enhanced contrast, tactile depth, and native color-scheme + light-dark()
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* Core surfaces */
-  --bg-canvas: light-dark(#f5f9f6, #0c100e);
-  --bg-subtle: light-dark(#edf4ef, #121815);
-  --bg-surface: light-dark(#ffffff, #151c18);
-  --bg-raised: light-dark(#fbfdfb, #1b241f);
-  --bg-code: light-dark(#101c16, #090d0b);
+  /* Core surfaces — crisp tonal separation so cards never blend into canvas */
+  --bg-canvas: light-dark(#f3f8f5, #0b0f0d);
+  --bg-subtle: light-dark(#e9f2ed, #121916);
+  --bg-surface: light-dark(#ffffff, #151d19);
+  --bg-raised: light-dark(#fbfdfb, #1b2520);
+  --bg-code: light-dark(#0f1a15, #080c0a);
 
-  /* Ink & contrast (WCAG AAA/AA verified) */
-  --ink-primary: light-dark(#102019, #f2f7f4);
-  --ink-secondary: light-dark(#445b4f, #98aaa0);
-  --ink-muted: light-dark(#61786c, #74877d);
-  --ink-inverse: light-dark(#f6fbf8, #0c1510);
+  /* Ink & contrast (WCAG AAA/AA verified, zero washed-out micro-text) */
+  --ink-primary: light-dark(#0f1f18, #f3f8f5);
+  --ink-secondary: light-dark(#3b5246, #a5b7ad);
+  --ink-muted: light-dark(#4f685b, #879b90);
+  --ink-inverse: light-dark(#f6fbf8, #09130e);
 
   /* Editorial Mint / Forest Accents */
-  --accent: light-dark(#1a6b54, #8ee5a1);
-  --accent-strong: light-dark(#135340, #6dd787);
-  --accent-soft: light-dark(#e1f3e9, rgba(142, 229, 161, 0.13));
-  --accent-border: light-dark(#b9dfcb, rgba(142, 229, 161, 0.32));
+  --accent: light-dark(#176650, #8ee5a1);
+  --accent-strong: light-dark(#104c3b, #69da83);
+  --accent-soft: light-dark(#ddf2e6, rgba(142, 229, 161, 0.14));
+  --accent-border: light-dark(#add9c2, rgba(142, 229, 161, 0.34));
 
   /* Semantic feedback */
-  --amber-ink: light-dark(#9a5308, #f7c26b);
-  --amber-bg: light-dark(#fef4e4, rgba(247, 194, 107, 0.14));
-  --amber-border: light-dark(#f2d49e, rgba(247, 194, 107, 0.34));
-  --danger-ink: light-dark(#b4232c, #f68d94);
-  --danger-bg: light-dark(#fdecec, rgba(246, 141, 148, 0.14));
-  --danger-border: light-dark(#f5c1c5, rgba(246, 141, 148, 0.32));
+  --amber-ink: light-dark(#8f4c05, #f8c774);
+  --amber-bg: light-dark(#fef3df, rgba(248, 199, 116, 0.14));
+  --amber-border: light-dark(#f0ce8f, rgba(248, 199, 116, 0.36));
+  --danger-ink: light-dark(#ab1f28, #f8939a);
+  --danger-bg: light-dark(#fdeaea, rgba(248, 147, 154, 0.14));
+  --danger-border: light-dark(#f3b9be, rgba(248, 147, 154, 0.34));
 
   /* Hairlines & architectural grid */
-  --line-subtle: light-dark(#dce7e1, #222d27);
-  --line-strong: light-dark(#c4d7cd, #2f3e36);
-  --grid-tint: light-dark(rgba(26, 107, 84, 0.055), rgba(142, 229, 161, 0.045));
+  --line-subtle: light-dark(#d4e2da, #233029);
+  --line-strong: light-dark(#bad0c4, #314239);
+  --grid-tint: light-dark(rgba(23, 102, 80, 0.055), rgba(142, 229, 161, 0.045));
 
-  /* Shadows — restrained, editorial depth */
+  /* Shadows — crisp editorial elevation */
   --shadow-sm: light-dark(
-    0 1px 2px rgba(16, 32, 25, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.35)
+    0 1px 3px rgba(15, 31, 24, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.38)
   );
   --shadow-md: light-dark(
-    0 12px 32px -12px rgba(16, 48, 35, 0.12),
-    0 16px 36px -12px rgba(0, 0, 0, 0.55)
+    0 14px 34px -14px rgba(15, 48, 35, 0.14),
+    0 16px 38px -12px rgba(0, 0, 0, 0.58)
   );
   --shadow-lg: light-dark(
-    0 24px 60px -20px rgba(16, 48, 35, 0.18),
-    0 28px 64px -18px rgba(0, 0, 0, 0.72)
-  );
-  --shadow-float: light-dark(
-    0 20px 44px -14px rgba(13, 52, 38, 0.24),
-    0 24px 48px -12px rgba(0, 0, 0, 0.78)
+    0 24px 58px -20px rgba(15, 48, 35, 0.2),
+    0 28px 64px -18px rgba(0, 0, 0, 0.74)
   );
 
   /* Typography */
@@ -61,15 +57,18 @@
   --font-editorial: 'Instrument Serif', Georgia, 'Noto Serif SC', serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Motion curve */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Geometry */
-  --radius-sm: 10px;
-  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
   --radius-lg: 22px;
   --radius-xl: 28px;
   --radius-pill: 9999px;
 
   /* Layout metrics */
-  --nav-height: 70px;
+  --nav-height: 72px;
   --container-max: 1220px;
   --gutter: clamp(20px, 4vw, 40px);
 }

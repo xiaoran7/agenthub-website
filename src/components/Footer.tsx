@@ -26,11 +26,11 @@ export function Footer({ content }: FooterProps) {
             <p className="footer-tagline">{footer.tagline}</p>
             <p className="footer-meta">
               {footer.attributionPrefix}
-              <a href="https://github.com/yetone/magpie" target="_blank" rel="noreferrer">
+              <a href="https://github.com/yetone/magpie" target="_blank" rel="noopener noreferrer">
                 yetone/magpie
               </a>
               {' · '}
-              <a href="https://github.com/stablyai/orca" target="_blank" rel="noreferrer">
+              <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">
                 stablyai/orca
               </a>
             </p>
@@ -38,7 +38,7 @@ export function Footer({ content }: FooterProps) {
 
           <nav className="footer-links" aria-label="Footer links">
             {footer.links.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
+              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}
               </a>
             ))}

@@ -17,6 +17,12 @@ interface FeaturesSectionProps {
 const SUBITEM_ICONS = [Activity, FileDiff, MessageSquareMore, OctagonAlert];
 const SIDE_ICONS = [Gauge, Puzzle, Layers];
 
+const ACP_PLUGINS = [
+  { name: 'Gemini CLI', icon: './icons/geminicli-color.svg' },
+  { name: 'Grok Build', icon: './icons/grok.svg' },
+  { name: 'ZCode', icon: './icons/zcode.png' },
+];
+
 export function FeaturesSection({ content }: FeaturesSectionProps) {
   const { features } = content;
 
@@ -47,7 +53,7 @@ export function FeaturesSection({ content }: FeaturesSectionProps) {
                 return (
                   <div key={item.title} className="bento-subitem">
                     <div className="bento-subitem-icon" aria-hidden="true">
-                      <Icon size={20} strokeWidth={1.9} />
+                      <Icon size={19} strokeWidth={1.9} />
                     </div>
                     <h4>{item.title}</h4>
                     <p>{item.body}</p>
@@ -71,6 +77,24 @@ export function FeaturesSection({ content }: FeaturesSectionProps) {
                   </div>
                   <h3>{card.title}</h3>
                   <p>{card.body}</p>
+
+                  {idx === 1 && (
+                    <div className="acp-plugin-strip" aria-label="Verified ACP plugins">
+                      {ACP_PLUGINS.map((plugin) => (
+                        <span key={plugin.name} className="acp-mini-chip">
+                          <img
+                            src={plugin.icon}
+                            alt=""
+                            width={15}
+                            height={15}
+                            loading="lazy"
+                            aria-hidden="true"
+                          />
+                          <span>{plugin.name}</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </article>
               );
             })}

@@ -127,15 +127,51 @@ export const contentEn: SiteContent = {
     pillars: [
       {
         title: 'Official protocol fidelity',
-        body: 'AgentHub never wraps your agent in a bespoke reasoning loop. It speaks native Codex app-server, Claude Code, Antigravity stream-json, and ACP JSON-RPC 2.0 directly so local desktop and remote clients share one authoritative session.',
+        body: 'Speaks native Codex app-server, Claude Code, Antigravity stream-json, and ACP JSON-RPC 2.0 directly—no bespoke reasoning wrapper, so desktop and mobile share one session.',
       },
       {
         title: 'Single-writer generation fencing',
-        body: 'Clear four-state session semantics (create, discover, resume, attach) paired with host_generation fencing ensure stale approvals from an old connection are rejected and desk vs. mobile turns never collide.',
+        body: 'Strict four-state session ownership prevents desk vs. mobile write collisions and rejects stale remote approvals automatically.',
+        helpTip: {
+          ariaLabel: 'How single-writer generation fencing works',
+          title: 'Session Ownership & Fencing',
+          points: [
+            {
+              lead: 'Four explicit states:',
+              detail: 'Separates read-only discovery from live control using',
+              code: 'create / discover / resume / attach',
+            },
+            {
+              lead: 'Generation guard:',
+              detail: 'Every takeover increments',
+              code: 'host_generation',
+            },
+            {
+              lead: 'Zero split-brain:',
+              detail: 'Approvals referencing an expired generation are strictly rejected.',
+            },
+          ],
+        },
       },
       {
         title: 'Resilient watermark replay',
-        body: 'Switching from Wi-Fi to 5G or restarting your gateway will not drop confirmed turns or replay side-effect commands. Every command is guarded by durable client_cmd_id idempotency.',
+        body: 'Switching networks or restarting your gateway never drops confirmed turns or replays side-effect commands.',
+        helpTip: {
+          ariaLabel: 'How watermark replay guarantees idempotency',
+          title: 'Watermark & Command Idempotency',
+          points: [
+            {
+              lead: 'Durable command keys:',
+              detail: 'Every write action carries a unique',
+              code: 'client_cmd_id',
+            },
+            {
+              lead: 'Gapless resume:',
+              detail: 'Reconnects catch up only events newer than',
+              code: 'ack_watermark',
+            },
+          ],
+        },
       },
     ],
   },
@@ -242,16 +278,6 @@ export const contentEn: SiteContent = {
         width: 1080,
         height: 1480,
         kind: 'mobile',
-      },
-      webDiffCard: {
-        id: 'web-diff-card',
-        src: './media/web-diff-card.png',
-        alt: 'Close-up of AgentHub redacted diff review card showing before and after Rust changes in relay.rs',
-        caption: 'Redacted inline diff card (<=64 KiB) with one-click copy',
-        tag: 'Diff Inspection',
-        width: 1064,
-        height: 546,
-        kind: 'card',
       },
       androidSessions: {
         id: 'android-sessions',
@@ -406,7 +432,28 @@ export const contentEn: SiteContent = {
           {
             step: '1',
             title: 'Clone & configure your gateway secret',
-            note: 'Generate a >=32-byte random base64url AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET in deploy/docker.env.',
+            note: 'Copy the self-host env template and set a 32-byte random login rate-limit secret.',
+            helpTip: {
+              ariaLabel: 'How to generate the gateway secret',
+              title: 'Environment Secret Checklist',
+              points: [
+                {
+                  lead: 'Required variable:',
+                  detail: 'Set a >=32-byte base64url string for',
+                  code: 'AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET',
+                },
+                {
+                  lead: 'Quick generate:',
+                  detail: 'Run',
+                  code: 'openssl rand -base64 32',
+                },
+                {
+                  lead: 'File mode:',
+                  detail: 'Keep the env file readable only by owner with',
+                  code: 'chmod 600 deploy/docker.env',
+                },
+              ],
+            },
             command:
               'git clone https://github.com/xiaoran7/agenthub.git && cd agenthub\ncp deploy/docker.env.selfhost.example deploy/docker.env\nchmod 600 deploy/docker.env',
           },

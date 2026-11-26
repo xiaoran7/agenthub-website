@@ -1,4 +1,5 @@
 import { Cpu, Server, Smartphone } from 'lucide-react';
+import { InlineHelpTip } from './InlineHelpTip';
 import type { SiteContent } from '../types/content';
 
 interface TopologySectionProps {
@@ -49,7 +50,9 @@ export function TopologySection({ content }: TopologySectionProps) {
 
           <div className="topo-connector" aria-hidden="true">
             <span className="topo-conn-top">{topology.linkOutboundTop}</span>
-            <div className="topo-line" />
+            <div className="topo-line">
+              <span className="topo-pulse" />
+            </div>
             <span className="topo-conn-bottom">{topology.linkOutboundBottom}</span>
           </div>
 
@@ -71,7 +74,9 @@ export function TopologySection({ content }: TopologySectionProps) {
 
           <div className="topo-connector" aria-hidden="true">
             <span className="topo-conn-top">{topology.linkClientsTop}</span>
-            <div className="topo-line topo-line-duplex" />
+            <div className="topo-line topo-line-duplex">
+              <span className="topo-pulse topo-pulse-delayed" />
+            </div>
             <span className="topo-conn-bottom">{topology.linkClientsBottom}</span>
           </div>
 
@@ -95,7 +100,10 @@ export function TopologySection({ content }: TopologySectionProps) {
         <div className="pillars-grid reveal-on-scroll">
           {topology.pillars.map((pillar) => (
             <div key={pillar.title} className="pillar-card">
-              <h3>{pillar.title}</h3>
+              <div className="pillar-title-row">
+                <h3>{pillar.title}</h3>
+                {pillar.helpTip && <InlineHelpTip tip={pillar.helpTip} />}
+              </div>
               <p>{pillar.body}</p>
             </div>
           ))}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Github, Menu, Moon, Sun, X, ArrowUpRight } from 'lucide-react';
 import type { Locale, SiteContent, ThemeMode } from '../types/content';
 
@@ -24,6 +24,19 @@ export function Navbar({
   releaseUrl,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
 
   const navItems = [
     { href: '#how', label: content.nav.howItWorks },
@@ -50,7 +63,7 @@ export function Navbar({
           <a
             href={releaseUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="version-pill"
             title={content.install.latestReleaseLabel}
           >
@@ -107,7 +120,7 @@ export function Navbar({
           <a
             href={GITHUB_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="icon-btn header-github-desktop"
             aria-label={content.nav.github}
             title={content.nav.github}
@@ -121,6 +134,7 @@ export function Navbar({
           </a>
 
           <button
+            ref={menuBtnRef}
             type="button"
             className="icon-btn mobile-menu-btn"
             aria-expanded={menuOpen}
@@ -140,7 +154,12 @@ export function Navbar({
               {item.label}
             </a>
           ))}
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
             {content.nav.github}
           </a>
           <a href="#install" onClick={() => setMenuOpen(false)}>

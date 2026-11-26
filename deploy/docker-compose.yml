@@ -1,0 +1,16 @@
+services:
+  agenthub-website:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: agenthub-website:latest
+    container_name: agenthub-website
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true

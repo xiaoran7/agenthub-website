@@ -30,9 +30,9 @@ npm run preview
 - **GitHub Pages**: Push to `main` — `.github/workflows/pages.yml` builds and deploys `dist/` automatically.
 - **Docker + Nginx**:
   ```bash
-  docker build -f deploy/Dockerfile -t agenthub-website:latest .
-  docker run -d --name agenthub-website -p 8088:80 agenthub-website:latest
+  docker compose -f deploy/docker-compose.yml up -d --build
   ```
+  Serves the static site on `127.0.0.1:8088` with read-only rootfs, gzip, immutable asset caching, CSP, and security headers.
 
 ## License
 

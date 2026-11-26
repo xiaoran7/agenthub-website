@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { Expand, Globe, Smartphone, TerminalSquare } from 'lucide-react';
 import type { ShowcaseImage, SiteContent } from '../types/content';
 
@@ -9,9 +9,16 @@ interface ShowcaseSectionProps {
 
 type SurfaceTab = 'web' | 'android' | 'runner';
 
+const TAB_ORDER: SurfaceTab[] = ['web', 'android', 'runner'];
+
 export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProps) {
   const [activeTab, setActiveTab] = useState<SurfaceTab>('web');
   const [mobilePreviewTheme, setMobilePreviewTheme] = useState<'mint' | 'forest'>('mint');
+  const tabRefs = useRef<Record<SurfaceTab, HTMLButtonElement | null>>({
+    web: null,
+    android: null,
+    runner: null,
+  });
 
   const { showcase } = content;
   const imgs = showcase.images;
@@ -30,6 +37,20 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
     imgs.androidNewSession,
   ];
 
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
+    let nextIdx: number | null = null;
+    if (event.key === 'ArrowRight') nextIdx = (currentIdx + 1) % TAB_ORDER.length;
+    else if (event.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+    else if (event.key === 'Home') nextIdx = 0;
+    else if (event.key === 'End') nextIdx = TAB_ORDER.length - 1;
+    if (nextIdx === null) return;
+
+    event.preventDefault();
+    const nextTab = TAB_ORDER[nextIdx];
+    setActiveTab(nextTab);
+    tabRefs.current[nextTab]?.focus();
+  };
+
   return (
     <section id="showcase" className="section">
       <div className="container">
@@ -44,16 +65,21 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
 
         <div className="showcase-bar">
           <div className="segmented-tabs" role="tablist" aria-label={showcase.eyebrow}>
-            {tabMeta.map(({ id, label, icon: Icon }) => (
+            {tabMeta.map(({ id, label, icon: Icon }, idx) => (
               <button
                 key={id}
+                ref={(el) => {
+                  tabRefs.current[id] = el;
+                }}
                 type="button"
                 role="tab"
                 id={`tab-surface-${id}`}
+                tabIndex={activeTab === id ? 0 : -1}
                 aria-selected={activeTab === id}
                 aria-controls={`panel-surface-${id}`}
                 className="seg-tab"
                 onClick={() => setActiveTab(id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 <Icon size={16} strokeWidth={2} />
                 <span>{label}</span>
@@ -70,7 +96,7 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
           aria-labelledby={`tab-surface-${activeTab}`}
         >
           {activeTab === 'web' && (
-            <div className="showcase-web-grid">
+            <div key="web" className="showcase-web-grid tab-panel-animate">
               <figure className="capture-card">
                 <button
                   type="button"
@@ -157,7 +183,7 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
           )}
 
           {activeTab === 'android' && (
-            <div className="showcase-android-grid">
+            <div key="android" className="showcase-android-grid tab-panel-animate">
               {androidScreens.map((screen) => (
                 <figure key={screen.id} className="capture-card">
                   <button
@@ -195,7 +221,7 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
           )}
 
           {activeTab === 'runner' && (
-            <div className="showcase-runner-grid">
+            <div key="runner" className="showcase-runner-grid tab-panel-animate">
               {[imgs.runnerAgents, imgs.runnerUsage].map((screen) => (
                 <figure key={screen.id} className="capture-card">
                   <button

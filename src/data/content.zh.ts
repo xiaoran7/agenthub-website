@@ -125,15 +125,51 @@ export const contentZh: SiteContent = {
     pillars: [
       {
         title: '官方原生协议保真',
-        body: '绝不另起炉灶魔改推理循环。直接通过 Codex app-server、Claude Code、Antigravity stream-json 与 ACP JSON-RPC 2.0 通信，回到工位时原会话上下文丝滑延续。',
+        body: '直接通过 Codex app-server、Claude Code、Antigravity stream-json 与 ACP JSON-RPC 2.0 通信，不造新推理循环，桌面与手机共享同一真实会话。',
       },
       {
         title: '单写者代际隔离（Fencing）',
-        body: '严格区分 create / discover / resume / attach 四态语义，配合 host_generation 代际令牌隔离，旧连接审批自动拒收，杜绝电脑端与手机端写冲突。',
+        body: '以清晰的四态所有权与代际校验隔离并发写入，旧连接的延迟审批会被网关严格拒收。',
+        helpTip: {
+          ariaLabel: '查看单写者代际隔离机制说明',
+          title: '会话所有权与代际隔离',
+          points: [
+            {
+              lead: '四态语义分离：',
+              detail: '明确区分只读历史发现与可写控制权：',
+              code: 'create / discover / resume / attach',
+            },
+            {
+              lead: '代际单调递增：',
+              detail: '每次接管或重启 Runner 都会递增',
+              code: 'host_generation',
+            },
+            {
+              lead: '防脑裂护栏：',
+              detail: '任何携带过期代际号的远程审批请求都会被直接拒绝。',
+            },
+          ],
+        },
       },
       {
         title: '断网零丢包与幂等续传',
-        body: '通勤切网、地铁断连或网关重启后，依靠 client_cmd_id 持久幂等账本与水位 ACK 精准补齐转录，绝不重复触发有副作用的命令。',
+        body: '通勤切网或网关重启后自动按水位线补齐历史事件，绝不重复触发带副作用的命令。',
+        helpTip: {
+          ariaLabel: '查看断网续传与幂等账本机制说明',
+          title: '水位线与命令幂等账本',
+          points: [
+            {
+              lead: '持久化命令键：',
+              detail: '每条写入指令均附带唯一幂等标识',
+              code: 'client_cmd_id',
+            },
+            {
+              lead: '零缺口补传：',
+              detail: '断线重连后仅增量拉取高于',
+              code: 'ack_watermark',
+            },
+          ],
+        },
       },
     ],
   },
@@ -240,16 +276,6 @@ export const contentZh: SiteContent = {
         width: 1080,
         height: 1480,
         kind: 'mobile',
-      },
-      webDiffCard: {
-        id: 'web-diff-card',
-        src: './media/web-diff-card.png',
-        alt: 'AgentHub 脱敏代码 Diff 卡片特写，展示 relay.rs 变更前后对比',
-        caption: '脱敏代码 Diff 审查卡片（<=64 KiB），支持一键复制',
-        tag: 'Diff 细节',
-        width: 1064,
-        height: 546,
-        kind: 'card',
       },
       androidSessions: {
         id: 'android-sessions',
@@ -404,7 +430,28 @@ export const contentZh: SiteContent = {
           {
             step: '1',
             title: '拉取仓库并配置网关密钥',
-            note: '在 deploy/docker.env 中填入 >=32 字节随机 base64url 字符串 AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET。',
+            note: '复制极简自部署环境模板，并填入 32 字节以上的随机登录限流密钥。',
+            helpTip: {
+              ariaLabel: '查看网关环境变量配置提示',
+              title: '环境密钥配置清单',
+              points: [
+                {
+                  lead: '必填变量：',
+                  detail: '生成 >=32 字节随机 base64url 串写入',
+                  code: 'AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET',
+                },
+                {
+                  lead: '快捷生成：',
+                  detail: '终端执行',
+                  code: 'openssl rand -base64 32',
+                },
+                {
+                  lead: '权限收紧：',
+                  detail: '保持环境文件仅属主可读：',
+                  code: 'chmod 600 deploy/docker.env',
+                },
+              ],
+            },
             command:
               'git clone https://github.com/xiaoran7/agenthub.git && cd agenthub\ncp deploy/docker.env.selfhost.example deploy/docker.env\nchmod 600 deploy/docker.env',
           },

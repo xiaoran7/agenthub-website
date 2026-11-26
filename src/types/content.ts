@@ -1,6 +1,18 @@
 export type Locale = 'en' | 'zh';
 export type ThemeMode = 'light' | 'dark';
 
+export interface HelpTipPoint {
+  lead: string;
+  detail: string;
+  code?: string;
+}
+
+export interface HelpTipContent {
+  ariaLabel: string;
+  title: string;
+  points: HelpTipPoint[];
+}
+
 export interface ShowcaseImage {
   id: string;
   src: string;
@@ -107,6 +119,7 @@ export interface SiteContent {
     pillars: Array<{
       title: string;
       body: string;
+      helpTip?: HelpTipContent;
     }>;
   };
   features: {
@@ -160,7 +173,6 @@ export interface SiteContent {
       webDesktop: ShowcaseImage;
       webMobileLight: ShowcaseImage;
       webMobileDark: ShowcaseImage;
-      webDiffCard: ShowcaseImage;
       androidSessions: ShowcaseImage;
       androidChat: ShowcaseImage;
       androidTools: ShowcaseImage;
@@ -218,6 +230,7 @@ export interface SiteContent {
           title: string;
           note: string;
           command?: string;
+          helpTip?: HelpTipContent;
         }>;
       };
       local: {
@@ -229,6 +242,7 @@ export interface SiteContent {
           title: string;
           note: string;
           command?: string;
+          helpTip?: HelpTipContent;
         }>;
       };
       source: {
@@ -240,6 +254,7 @@ export interface SiteContent {
           title: string;
           note: string;
           command?: string;
+          helpTip?: HelpTipContent;
         }>;
       };
     };
