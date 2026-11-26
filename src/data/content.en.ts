@@ -388,6 +388,13 @@ export const contentEn: SiteContent = {
     downloadRunner: 'Download Windows Runner',
     allAssetsLink: 'Browse all builds & SHA-256 checksums on GitHub',
     checksumNote: 'Prebuilt Windows x64 Runner + signed Android APK ship with SHA-256 manifests on every tag.',
+    specsTitle: 'Release & runtime footprint',
+    specs: [
+      { label: 'Runner binary', value: 'Windows x64 / macOS / Linux (~13.5 MB RSS)' },
+      { label: 'Gateway stack', value: 'Docker Compose · Node >=22 built-in SQLite' },
+      { label: 'Mobile app', value: 'Android 8.0+ · Kotlin Jetpack Compose APK' },
+      { label: 'Verification', value: 'MIT license · Zero telemetry · SHA-256 sums' },
+    ],
     copyLabel: 'Copy',
     copiedLabel: 'Copied',
     tabs: {
@@ -401,13 +408,14 @@ export const contentEn: SiteContent = {
             title: 'Clone & configure your gateway secret',
             note: 'Generate a >=32-byte random base64url AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET in deploy/docker.env.',
             command:
-              'git clone https://github.com/xiaoran7/agenthub.git && cd agenthub\ncp deploy/docker.env.selfhost.example deploy/docker.env && chmod 600 deploy/docker.env',
+              'git clone https://github.com/xiaoran7/agenthub.git && cd agenthub\ncp deploy/docker.env.selfhost.example deploy/docker.env\nchmod 600 deploy/docker.env',
           },
           {
             step: '2',
             title: 'Start the self-hosted stack',
             note: 'Publishes the unified Web + same-origin API front-door on port 3000; place behind HTTPS reverse proxy.',
-            command: 'docker compose --env-file deploy/docker.env -f deploy/docker-compose.selfhost.yml up -d --build',
+            command:
+              'docker compose --env-file deploy/docker.env \\\n  -f deploy/docker-compose.selfhost.yml up -d --build',
           },
           {
             step: '3',

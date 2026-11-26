@@ -52,7 +52,6 @@ export function App() {
       imgs.webDesktop,
       imgs.webMobileLight,
       imgs.webMobileDark,
-      imgs.webDiffCard,
       imgs.androidSessions,
       imgs.androidChat,
       imgs.androidTools,

@@ -201,6 +201,11 @@ export interface SiteContent {
     downloadRunner: string;
     allAssetsLink: string;
     checksumNote: string;
+    specsTitle: string;
+    specs: Array<{
+      label: string;
+      value: string;
+    }>;
     copyLabel: string;
     copiedLabel: string;
     tabs: {

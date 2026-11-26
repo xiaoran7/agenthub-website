@@ -71,7 +71,7 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
         >
           {activeTab === 'web' && (
             <div className="showcase-web-grid">
-              <figure className="capture-card capture-card-desktop">
+              <figure className="capture-card">
                 <button
                   type="button"
                   className="capture-trigger capture-trigger-desktop"
@@ -85,86 +85,74 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
                     height={imgs.webDesktop.height}
                     loading="lazy"
                   />
-                  <span className="capture-zoom-pill">
-                    <Expand size={13} />
-                    <span>{showcase.inspectHint}</span>
-                  </span>
                 </button>
-                <figcaption className="capture-meta">
-                  <span className="capture-tag">{imgs.webDesktop.tag}</span>
-                  <span className="capture-caption">{imgs.webDesktop.caption}</span>
-                </figcaption>
-              </figure>
-
-              <div className="showcase-web-side">
-                <figure className="capture-card">
-                  <div className="theme-compare-head">
-                    <span className="capture-tag">{showcase.themeCompareLabel}</span>
-                    <div className="mini-toggle" role="group" aria-label={showcase.themeCompareLabel}>
-                      <button
-                        type="button"
-                        aria-pressed={mobilePreviewTheme === 'mint'}
-                        onClick={() => setMobilePreviewTheme('mint')}
-                      >
-                        {showcase.themeMint}
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={mobilePreviewTheme === 'forest'}
-                        onClick={() => setMobilePreviewTheme('forest')}
-                      >
-                        {showcase.themeForest}
-                      </button>
-                    </div>
+                <figcaption className="capture-footer">
+                  <div className="capture-meta">
+                    <span className="capture-tag">{imgs.webDesktop.tag}</span>
+                    <span className="capture-caption">{imgs.webDesktop.caption}</span>
                   </div>
                   <button
                     type="button"
-                    className="capture-trigger capture-trigger-compare"
-                    onClick={() => onInspectImage(mobileCompareImage)}
-                    aria-label={`${showcase.inspectHint}: ${mobileCompareImage.caption}`}
+                    className="capture-inspect-btn"
+                    onClick={() => onInspectImage(imgs.webDesktop)}
+                    aria-label={`${showcase.inspectHint}: ${imgs.webDesktop.tag}`}
                   >
-                    <img
-                      src={mobileCompareImage.src}
-                      alt={mobileCompareImage.alt}
-                      width={mobileCompareImage.width}
-                      height={mobileCompareImage.height}
-                      loading="lazy"
-                    />
-                    <span className="capture-zoom-pill">
-                      <Expand size={13} />
-                      <span>{showcase.inspectHint}</span>
-                    </span>
+                    <Expand size={14} />
+                    <span>{showcase.inspectHint}</span>
                   </button>
-                  <figcaption className="capture-meta">
-                    <span className="capture-caption">{mobileCompareImage.caption}</span>
-                  </figcaption>
-                </figure>
+                </figcaption>
+              </figure>
 
-                <figure className="capture-card">
+              <figure className="capture-card">
+                <div className="theme-compare-head">
+                  <span className="capture-tag">{showcase.themeCompareLabel}</span>
+                  <div className="mini-toggle" role="group" aria-label={showcase.themeCompareLabel}>
+                    <button
+                      type="button"
+                      aria-pressed={mobilePreviewTheme === 'mint'}
+                      onClick={() => setMobilePreviewTheme('mint')}
+                    >
+                      {showcase.themeMint}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={mobilePreviewTheme === 'forest'}
+                      onClick={() => setMobilePreviewTheme('forest')}
+                    >
+                      {showcase.themeForest}
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="capture-trigger capture-trigger-mobile-full"
+                  onClick={() => onInspectImage(mobileCompareImage)}
+                  aria-label={`${showcase.inspectHint}: ${mobileCompareImage.caption}`}
+                >
+                  <img
+                    src={mobileCompareImage.src}
+                    alt={mobileCompareImage.alt}
+                    width={mobileCompareImage.width}
+                    height={mobileCompareImage.height}
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption className="capture-footer">
+                  <div className="capture-meta">
+                    <span className="capture-tag">{mobileCompareImage.tag}</span>
+                    <span className="capture-caption">{mobileCompareImage.caption}</span>
+                  </div>
                   <button
                     type="button"
-                    className="capture-trigger capture-trigger-diff"
-                    onClick={() => onInspectImage(imgs.webDiffCard)}
-                    aria-label={`${showcase.inspectHint}: ${imgs.webDiffCard.caption}`}
+                    className="capture-inspect-btn capture-inspect-icon-only"
+                    onClick={() => onInspectImage(mobileCompareImage)}
+                    aria-label={`${showcase.inspectHint}: ${mobileCompareImage.tag}`}
+                    title={showcase.inspectHint}
                   >
-                    <img
-                      src={imgs.webDiffCard.src}
-                      alt={imgs.webDiffCard.alt}
-                      width={imgs.webDiffCard.width}
-                      height={imgs.webDiffCard.height}
-                      loading="lazy"
-                    />
-                    <span className="capture-zoom-pill">
-                      <Expand size={13} />
-                      <span>{showcase.inspectHint}</span>
-                    </span>
+                    <Expand size={14} />
                   </button>
-                  <figcaption className="capture-meta">
-                    <span className="capture-tag">{imgs.webDiffCard.tag}</span>
-                    <span className="capture-caption">{imgs.webDiffCard.caption}</span>
-                  </figcaption>
-                </figure>
-              </div>
+                </figcaption>
+              </figure>
             </div>
           )}
 
@@ -185,14 +173,21 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
                       height={screen.height}
                       loading="lazy"
                     />
-                    <span className="capture-zoom-pill">
-                      <Expand size={13} />
-                      <span>{showcase.inspectHint}</span>
-                    </span>
                   </button>
-                  <figcaption className="capture-meta">
-                    <span className="capture-tag">{screen.tag}</span>
-                    <span className="capture-caption">{screen.caption}</span>
+                  <figcaption className="capture-footer">
+                    <div className="capture-meta">
+                      <span className="capture-tag">{screen.tag}</span>
+                      <span className="capture-caption">{screen.caption}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="capture-inspect-btn capture-inspect-icon-only"
+                      onClick={() => onInspectImage(screen)}
+                      aria-label={`${showcase.inspectHint}: ${screen.tag}`}
+                      title={showcase.inspectHint}
+                    >
+                      <Expand size={14} />
+                    </button>
                   </figcaption>
                 </figure>
               ))}
@@ -216,14 +211,21 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
                       height={screen.height}
                       loading="lazy"
                     />
-                    <span className="capture-zoom-pill">
-                      <Expand size={13} />
-                      <span>{showcase.inspectHint}</span>
-                    </span>
                   </button>
-                  <figcaption className="capture-meta">
-                    <span className="capture-tag">{screen.tag}</span>
-                    <span className="capture-caption">{screen.caption}</span>
+                  <figcaption className="capture-footer">
+                    <div className="capture-meta">
+                      <span className="capture-tag">{screen.tag}</span>
+                      <span className="capture-caption">{screen.caption}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="capture-inspect-btn"
+                      onClick={() => onInspectImage(screen)}
+                      aria-label={`${showcase.inspectHint}: ${screen.tag}`}
+                    >
+                      <Expand size={14} />
+                      <span>{showcase.inspectHint}</span>
+                    </button>
                   </figcaption>
                 </figure>
               ))}

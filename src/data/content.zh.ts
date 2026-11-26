@@ -386,6 +386,13 @@ export const contentZh: SiteContent = {
     downloadRunner: '下载 Windows Runner',
     allAssetsLink: '在 GitHub 查看全部构建与 SHA-256 校验文件',
     checksumNote: '每个发版标签均提供 Windows x64 Runner 压缩包、签名 Android APK 及完整 SHA-256 校验清单。',
+    specsTitle: '发版产物与运行基线',
+    specs: [
+      { label: 'Runner 二进制', value: 'Windows x64 / macOS / Linux（约 13.5 MB 内存）' },
+      { label: 'Gateway 网关', value: 'Docker Compose · 内置 Node >=22 SQLite' },
+      { label: '原生客户端', value: 'Android 8.0+ · Kotlin Jetpack Compose APK' },
+      { label: '安全校验', value: 'MIT 开源 · 零遥测 · 全量 SHA-256 清单' },
+    ],
     copyLabel: '复制',
     copiedLabel: '已复制',
     tabs: {
@@ -399,13 +406,14 @@ export const contentZh: SiteContent = {
             title: '拉取仓库并配置网关密钥',
             note: '在 deploy/docker.env 中填入 >=32 字节随机 base64url 字符串 AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET。',
             command:
-              'git clone https://github.com/xiaoran7/agenthub.git && cd agenthub\ncp deploy/docker.env.selfhost.example deploy/docker.env && chmod 600 deploy/docker.env',
+              'git clone https://github.com/xiaoran7/agenthub.git && cd agenthub\ncp deploy/docker.env.selfhost.example deploy/docker.env\nchmod 600 deploy/docker.env',
           },
           {
             step: '2',
             title: '一键启动网关与静态 Web 前门',
             note: '默认在 3000 端口提供同源 Web + API 入口，外层挂上你的 HTTPS 反向代理即可。',
-            command: 'docker compose --env-file deploy/docker.env -f deploy/docker-compose.selfhost.yml up -d --build',
+            command:
+              'docker compose --env-file deploy/docker.env \\\n  -f deploy/docker-compose.selfhost.yml up -d --build',
           },
           {
             step: '3',

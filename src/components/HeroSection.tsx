@@ -146,67 +146,67 @@ export function HeroSection({ content }: HeroSectionProps) {
                   </pre>
                 </div>
               </div>
-            </div>
 
-            <div className="approval-card" role="region" aria-live="polite" aria-label={stage.approvalApp}>
-              <div className="approval-head">
-                <span className="approval-app">
-                  <ShieldCheck size={15} strokeWidth={2.2} />
-                  <span>{stage.approvalApp}</span>
-                </span>
-                {approvalState !== 'pending' && (
-                  <button
-                    type="button"
-                    className="approval-btn"
-                    style={{ minHeight: 30, padding: '0 10px', fontSize: '0.76rem' }}
-                    onClick={() => setApprovalState('pending')}
-                  >
-                    <RotateCcw size={13} />
-                    <span>{stage.btnReset}</span>
-                  </button>
+              <div className="approval-dock" role="region" aria-live="polite" aria-label={stage.approvalApp}>
+                <div className="approval-head">
+                  <span className="approval-app">
+                    <ShieldCheck size={15} strokeWidth={2.2} />
+                    <span>{stage.approvalApp}</span>
+                  </span>
+                  {approvalState !== 'pending' ? (
+                    <button
+                      type="button"
+                      className="approval-reset-btn"
+                      onClick={() => setApprovalState('pending')}
+                    >
+                      <RotateCcw size={13} />
+                      <span>{stage.btnReset}</span>
+                    </button>
+                  ) : (
+                    <span className="approval-meta-inline">{stage.approvalMeta}</span>
+                  )}
+                </div>
+
+                <p className="approval-title">{stage.approvalTitle}</p>
+                <code className="approval-cmd">$ {stage.approvalCommand}</code>
+
+                {approvalState === 'pending' ? (
+                  <div className="approval-actions">
+                    <button
+                      type="button"
+                      className="approval-btn approval-btn-approve"
+                      onClick={() => setApprovalState('approved')}
+                    >
+                      <Check size={15} strokeWidth={2.4} />
+                      <span>{stage.btnApprove}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="approval-btn"
+                      onClick={() => setApprovalState('denied')}
+                    >
+                      <X size={15} strokeWidth={2.2} />
+                      <span>{stage.btnDeny}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="approval-btn approval-btn-danger"
+                      onClick={() => setApprovalState('stopped')}
+                    >
+                      <OctagonX size={15} strokeWidth={2.1} />
+                      <span>{stage.btnStop}</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="approval-receipt" data-state={approvalState}>
+                    {approvalState === 'approved'
+                      ? stage.approvedReceipt
+                      : approvalState === 'denied'
+                        ? stage.deniedReceipt
+                        : stage.stoppedReceipt}
+                  </div>
                 )}
               </div>
-
-              <p className="approval-title">{stage.approvalTitle}</p>
-              <code className="approval-cmd">$ {stage.approvalCommand}</code>
-              <div className="approval-meta">{stage.approvalMeta}</div>
-
-              {approvalState === 'pending' ? (
-                <div className="approval-actions">
-                  <button
-                    type="button"
-                    className="approval-btn approval-btn-approve"
-                    onClick={() => setApprovalState('approved')}
-                  >
-                    <Check size={15} strokeWidth={2.4} />
-                    <span>{stage.btnApprove}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="approval-btn"
-                    onClick={() => setApprovalState('denied')}
-                  >
-                    <X size={15} strokeWidth={2.2} />
-                    <span>{stage.btnDeny}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="approval-btn approval-btn-danger"
-                    onClick={() => setApprovalState('stopped')}
-                  >
-                    <OctagonX size={15} strokeWidth={2.1} />
-                    <span>{stage.btnStop}</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="approval-receipt" data-state={approvalState}>
-                  {approvalState === 'approved'
-                    ? stage.approvedReceipt
-                    : approvalState === 'denied'
-                      ? stage.deniedReceipt
-                      : stage.stoppedReceipt}
-                </div>
-              )}
             </div>
 
             <div className="stage-hint">{stage.tryHint}</div>

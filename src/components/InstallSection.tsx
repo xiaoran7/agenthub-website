@@ -90,6 +90,18 @@ export function InstallSection({ content, release }: InstallSectionProps) {
 
             <p className="checksum-note">{install.checksumNote}</p>
 
+            <div className="release-specs">
+              <div className="release-specs-title">{install.specsTitle}</div>
+              <dl className="release-specs-list">
+                {install.specs.map((row) => (
+                  <div key={row.label} className="release-spec-row">
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
             <a
               href="https://github.com/xiaoran7/agenthub/releases"
               target="_blank"
