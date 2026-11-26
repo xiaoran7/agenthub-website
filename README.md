@@ -2,10 +2,13 @@
 
 Official promotional website for **[AgentHub](https://github.com/xiaoran7/agenthub)** — the open-source, self-hosted remote continuation and control plane for official AI coding agents.
 
+- Live site: [https://agenthub.tannerlab.xyz](https://agenthub.tannerlab.xyz)
+- Main repository: [xiaoran7/agenthub](https://github.com/xiaoran7/agenthub)
+
 ## Highlights
 
-- **Editorial Mint Light & Forest Dark Dual Theme**: Defaults to AgentHub's signature Mint Light (`#F5F9F6` + `#1A6B54`) with one-click switching to Forest Dark (`#0C100E` + `#8EE5A1`) backed by native CSS `color-scheme` and `light-dark()`.
-- **Bilingual (EN / 简体中文)**: Defaults to English for GitHub / Show HN audiences with instant persistent Simplified Chinese toggle.
+- **Editorial Mint Light & Forest Dark Dual Theme**: Defaults to AgentHub's Mint Light (`#F3F8F5` + `#176650`) with one-click switching to Forest Dark (`#0B0F0D` + `#8EE5A1`) backed by native CSS `color-scheme` and `light-dark()`.
+- **Bilingual (EN / 简体中文)**: Defaults to English for GitHub / Show HN audiences with instant persistent Simplified Chinese switching.
 - **Interactive Hero Stage**: Live clickable remote permission approval demo (`Approve`, `Deny`, `Interrupt`, `Replay`).
 - **Authentic Multi-Surface Showcase**: Unretouched 2x captures of Web Remote PWA (desktop & mobile Mint/Forest comparison), Native Android Compose client, and Local Rust Runner (`:4200`) with a native `<dialog closedby="any">` lightbox.
 - **Live GitHub Releases Integration**: Fetches the latest tag, date, and direct Windows Runner / Android APK asset links from `xiaoran7/agenthub`, with graceful offline fallback.
@@ -17,22 +20,18 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Static Build & Deployment
+
+This project compiles to pure static files under `dist/` — no runtime server or Docker container is required.
 
 ```bash
 npm run typecheck
 npm run build
-npm run preview
 ```
 
-## Deployment
-
-- **GitHub Pages**: Push to `main` — `.github/workflows/pages.yml` builds and deploys `dist/` automatically.
-- **Docker + Nginx**:
-  ```bash
-  docker compose -f deploy/docker-compose.yml up -d --build
-  ```
-  Serves the static site on `127.0.0.1:8088` with read-only rootfs, gzip, immutable asset caching, CSP, and security headers.
+Deploy `dist/` to any static host:
+- **Nginx / OpenResty**: Copy `dist/` to your site root and adapt [deploy/openresty.conf.example](deploy/openresty.conf.example).
+- **GitHub Pages**: Push to `main` — [.github/workflows/pages.yml](.github/workflows/pages.yml) builds and publishes `dist/` automatically.
 
 ## License
 
