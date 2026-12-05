@@ -53,9 +53,9 @@ export function App() {
       imgs.webMobileLight,
       imgs.webMobileDark,
       imgs.androidSessions,
+      imgs.androidLiveLight,
       imgs.androidChat,
       imgs.androidTools,
-      imgs.androidNewSession,
       imgs.runnerAgents,
       imgs.runnerUsage,
     ];
@@ -68,6 +68,10 @@ export function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link sr-only">
+        {content.nav.skipToContent}
+      </a>
+
       <Navbar
         content={content}
         locale={locale}

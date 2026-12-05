@@ -50,7 +50,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               <span>{hero.eyebrow}</span>
             </div>
 
-            <h1 className="hero-title">
+            <h1 id="main-content" tabIndex={-1} className="hero-title">
               {hero.headlinePrefix}
               <em>{hero.headlineAccent}</em>
               {hero.headlineSuffix}
@@ -101,7 +101,7 @@ export function HeroSection({ content }: HeroSectionProps) {
           </div>
 
           <div className="hero-stage-wrap">
-            <div className="hero-stage-card" aria-label="Interactive AgentHub remote session preview">
+            <div className="hero-stage-card">
               <div className="stage-topbar">
                 <div className="stage-host">
                   <Terminal size={15} strokeWidth={2.1} />

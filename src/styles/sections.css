@@ -16,16 +16,15 @@
 
 .metric-cell {
   padding: 26px 24px;
-  border-right: 1px solid var(--line-subtle);
   transition: background-color 0.2s var(--ease-out);
+}
+
+.metric-cell:not(:last-child) {
+  border-inline-end: 1px solid var(--line-subtle);
 }
 
 .metric-cell:hover {
   background: color-mix(in srgb, var(--accent-soft) 32%, var(--bg-surface));
-}
-
-.metric-cell:last-child {
-  border-right: 0;
 }
 
 .metric-value {
@@ -252,10 +251,24 @@
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
   padding-top: 34px;
   border-top: 1px solid var(--line-subtle);
+}
+
+.pillar-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.pillar-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
 }
 
 .pillar-title-row {
@@ -405,6 +418,10 @@
   margin-bottom: 9px;
 }
 
+.bento-side-head .bento-badge {
+  margin-bottom: 0;
+}
+
 .needs-pill {
   display: inline-flex;
   align-items: center;
@@ -441,11 +458,12 @@
 }
 
 .acp-plugin-strip {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
   border-top: 1px solid var(--line-subtle);
 }
 
@@ -573,8 +591,8 @@
 }
 
 .help-tip-trigger {
-  width: 22px;
-  height: 22px;
+  min-inline-size: 24px;
+  min-block-size: 24px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
@@ -588,6 +606,13 @@
   --interest-delay-end: 0.12s;
   interest-delay-end: var(--interest-delay-end);
   transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+@media (pointer: coarse) {
+  .help-tip-trigger {
+    min-inline-size: 32px;
+    min-block-size: 32px;
+  }
 }
 
 .help-tip-trigger:hover,
@@ -716,7 +741,7 @@
   }
 
   .metric-cell:nth-child(2) {
-    border-right: 0;
+    border-inline-end: 0;
   }
 
   .metric-cell:nth-child(1),
@@ -735,12 +760,8 @@
     grid-template-columns: 1fr;
   }
 
-  .metric-cell {
-    border-right: 0;
+  .metric-cell:not(:last-child) {
+    border-inline-end: 0;
     border-bottom: 1px solid var(--line-subtle);
-  }
-
-  .metric-cell:last-child {
-    border-bottom: 0;
   }
 }

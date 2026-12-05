@@ -32,9 +32,9 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
 
   const androidScreens = [
     imgs.androidSessions,
+    imgs.androidLiveLight,
     imgs.androidChat,
     imgs.androidTools,
-    imgs.androidNewSession,
   ];
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIdx: number) => {
@@ -188,7 +188,11 @@ export function ShowcaseSection({ content, onInspectImage }: ShowcaseSectionProp
                 <figure key={screen.id} className="capture-card">
                   <button
                     type="button"
-                    className="capture-trigger capture-trigger-phone"
+                    className={
+                      screen.kind === 'mobile-light'
+                        ? 'capture-trigger capture-trigger-phone capture-trigger-phone-light'
+                        : 'capture-trigger capture-trigger-phone'
+                    }
                     onClick={() => onInspectImage(screen)}
                     aria-label={`${showcase.inspectHint}: ${screen.caption}`}
                   >

@@ -21,7 +21,15 @@ export interface ShowcaseImage {
   tag: string;
   width: number;
   height: number;
-  kind: 'desktop' | 'mobile' | 'runner' | 'card';
+  kind: 'desktop' | 'mobile' | 'mobile-light' | 'runner' | 'card';
+}
+
+export interface RecentMilestone {
+  version: string;
+  date: string;
+  title: string;
+  summary: string;
+  tags: string[];
 }
 
 export interface SiteContent {
@@ -30,6 +38,10 @@ export interface SiteContent {
     description: string;
   };
   nav: {
+    skipToContent: string;
+    primaryLabel: string;
+    mobileLabel: string;
+    footerLabel: string;
     howItWorks: string;
     features: string;
     showcase: string;
@@ -142,6 +154,13 @@ export interface SiteContent {
       body: string;
       pill?: string;
     }>;
+    milestones: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      changelogLink: string;
+      items: RecentMilestone[];
+    };
   };
   showcase: {
     index: string;
@@ -174,9 +193,9 @@ export interface SiteContent {
       webMobileLight: ShowcaseImage;
       webMobileDark: ShowcaseImage;
       androidSessions: ShowcaseImage;
+      androidLiveLight: ShowcaseImage;
       androidChat: ShowcaseImage;
       androidTools: ShowcaseImage;
-      androidNewSession: ShowcaseImage;
       runnerAgents: ShowcaseImage;
       runnerUsage: ShowcaseImage;
     };

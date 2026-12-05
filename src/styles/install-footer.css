@@ -54,6 +54,23 @@
   padding-inline: 20px;
 }
 
+.btn-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.install-panel-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.install-tab-badge {
+  color: var(--accent);
+  margin-inline-end: 8px;
+}
+
 .checksum-note {
   margin: 0 0 24px;
   font-size: 0.89rem;
@@ -126,7 +143,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-sm);
-  min-height: 926px;
+  min-height: 968px;
   min-width: 0;
   max-width: 100%;
   display: flex;

@@ -9,8 +9,9 @@ Official promotional website for **[AgentHub](https://github.com/xiaoran7/agenth
 
 - **Editorial Mint Light & Forest Dark Dual Theme**: Defaults to AgentHub's Mint Light (`#F3F8F5` + `#176650`) with one-click switching to Forest Dark (`#0B0F0D` + `#8EE5A1`) backed by native CSS `color-scheme` and `light-dark()`.
 - **Bilingual (EN / 简体中文)**: Defaults to English for GitHub / Show HN audiences with instant persistent Simplified Chinese switching.
+- **Up-to-Date v2.8.39 Coverage**: Highlights Tailnet/LAN multi-path auto-failover, universal zero-intrusion live preview, `--codex-shared` loopback sharing, Remote Insights (multi-PC usage, heatmaps & secret-scrubbed MCP/Skills/Hooks on Android & Web), unified "Active Now" hub, Acrylic Glass & dynamic wallpapers, `fs_guard` remote folder browser, and ACP `protocolVersion: 1` plugins.
 - **Interactive Hero Stage**: Live clickable remote permission approval demo (`Approve`, `Deny`, `Interrupt`, `Replay`).
-- **Authentic Multi-Surface Showcase**: Unretouched 2x captures of Web Remote PWA (desktop & mobile Mint/Forest comparison), Native Android Compose client, and Local Rust Runner (`:4200`) with a native `<dialog closedby="any">` lightbox.
+- **Authentic Multi-Surface Showcase**: Unretouched captures of Web Remote PWA (desktop & mobile Mint/Forest comparison), Native Android Compose client (including Mint Light live Antigravity stream with active path redaction), and Local Rust Runner (`:4200`) with a native `<dialog closedby="any">` lightbox.
 - **Live GitHub Releases Integration**: Fetches the latest tag, date, and direct Windows Runner / Android APK asset links from `xiaoran7/agenthub`, with graceful offline fallback.
 
 ## Development

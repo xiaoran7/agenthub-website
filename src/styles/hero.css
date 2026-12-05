@@ -67,7 +67,7 @@
   white-space: nowrap;
   display: inline-block;
   color: var(--accent);
-  background: linear-gradient(180deg, transparent 62%, var(--accent-soft) 62%);
+  background: linear-gradient(180deg, transparent 74%, var(--accent-soft) 74%);
   padding-inline: 5px;
   border-radius: 5px;
 }

@@ -36,7 +36,7 @@ export function Footer({ content }: FooterProps) {
             </p>
           </div>
 
-          <nav className="footer-links" aria-label="Footer links">
+          <nav className="footer-links" aria-label={content.nav.footerLabel}>
             {footer.links.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}

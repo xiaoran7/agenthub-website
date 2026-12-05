@@ -1,12 +1,15 @@
 import {
   Activity,
+  ArrowUpRight,
+  BellRing,
+  Eye,
   FileDiff,
+  FolderOpen,
   Gauge,
   Layers,
-  MessageSquareMore,
-  OctagonAlert,
   Puzzle,
   Radio,
+  Sparkles,
 } from 'lucide-react';
 import type { SiteContent } from '../types/content';
 
@@ -14,8 +17,8 @@ interface FeaturesSectionProps {
   content: SiteContent;
 }
 
-const SUBITEM_ICONS = [Activity, FileDiff, MessageSquareMore, OctagonAlert];
-const SIDE_ICONS = [Gauge, Puzzle, Layers];
+const SUBITEM_ICONS = [Eye, Activity, FileDiff, Layers, FolderOpen, BellRing];
+const SIDE_ICONS = [Gauge, Puzzle, Sparkles];
 
 const ACP_PLUGINS = [
   { name: 'Gemini CLI', icon: './icons/geminicli-color.svg' },
@@ -23,8 +26,11 @@ const ACP_PLUGINS = [
   { name: 'ZCode', icon: './icons/zcode.png' },
 ];
 
+const CHANGELOG_URL = 'https://github.com/xiaoran7/agenthub/blob/main/docs/CHANGELOG.md';
+
 export function FeaturesSection({ content }: FeaturesSectionProps) {
   const { features } = content;
+  const { milestones } = features;
 
   return (
     <section id="features" className="section">
@@ -41,7 +47,7 @@ export function FeaturesSection({ content }: FeaturesSectionProps) {
         <div className="bento-grid reveal-on-scroll">
           <article className="bento-primary">
             <div className="bento-badge">
-              <Radio size={15} strokeWidth={2.1} />
+              <Radio size={15} strokeWidth={2.1} aria-hidden="true" />
               <span>{features.primaryCard.badge}</span>
             </div>
             <h3>{features.primaryCard.title}</h3>
@@ -69,8 +75,8 @@ export function FeaturesSection({ content }: FeaturesSectionProps) {
               return (
                 <article key={card.title} className="bento-side-card">
                   <div className="bento-side-head">
-                    <span className="bento-badge" style={{ marginBottom: 0 }}>
-                      <Icon size={15} strokeWidth={2} />
+                    <span className="bento-badge">
+                      <Icon size={15} strokeWidth={2} aria-hidden="true" />
                       <span>{card.badge}</span>
                     </span>
                     {card.pill && <span className="needs-pill">{card.pill}</span>}
@@ -79,9 +85,9 @@ export function FeaturesSection({ content }: FeaturesSectionProps) {
                   <p>{card.body}</p>
 
                   {idx === 1 && (
-                    <div className="acp-plugin-strip" aria-label="Verified ACP plugins">
+                    <ul className="acp-plugin-strip">
                       {ACP_PLUGINS.map((plugin) => (
-                        <span key={plugin.name} className="acp-mini-chip">
+                        <li key={plugin.name} className="acp-mini-chip">
                           <img
                             src={plugin.icon}
                             alt=""
@@ -91,13 +97,52 @@ export function FeaturesSection({ content }: FeaturesSectionProps) {
                             aria-hidden="true"
                           />
                           <span>{plugin.name}</span>
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   )}
                 </article>
               );
             })}
+          </div>
+        </div>
+
+        <div className="milestones-band reveal-on-scroll">
+          <div className="milestones-head">
+            <div>
+              <div className="milestones-eyebrow">{milestones.eyebrow}</div>
+              <h3 className="milestones-title">{milestones.title}</h3>
+              <p className="milestones-subtitle">{milestones.subtitle}</p>
+            </div>
+            <a
+              href={CHANGELOG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="milestones-link"
+            >
+              <span>{milestones.changelogLink}</span>
+              <ArrowUpRight size={15} strokeWidth={2.1} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="milestones-grid">
+            {milestones.items.map((item) => (
+              <article key={item.version} className="milestone-card">
+                <div className="milestone-meta">
+                  <span className="version-pill">{item.version}</span>
+                  <time className="milestone-date" dateTime={item.date}>
+                    {item.date}
+                  </time>
+                </div>
+                <h4>{item.title}</h4>
+                <p>{item.summary}</p>
+                <ul className="milestone-tags">
+                  {item.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </div>

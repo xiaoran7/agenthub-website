@@ -71,7 +71,7 @@ export function Navbar({
           </a>
         </div>
 
-        <nav className="header-nav" aria-label="Primary navigation">
+        <nav className="header-nav" aria-label={content.nav.primaryLabel}>
           {navItems.map((item) => (
             <a key={item.href} href={item.href} className="nav-link">
               {item.label}
@@ -148,7 +148,7 @@ export function Navbar({
       </header>
 
       {menuOpen && (
-        <nav id="mobile-nav-drawer" className="mobile-drawer" aria-label="Mobile navigation">
+        <nav id="mobile-nav-drawer" className="mobile-drawer" aria-label={content.nav.mobileLabel}>
           {navItems.map((item) => (
             <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
               {item.label}

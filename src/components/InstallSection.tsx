@@ -126,11 +126,11 @@ export function InstallSection({ content, release }: InstallSectionProps) {
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                  <MonitorDown size={18} strokeWidth={2.1} />
+                <span className="btn-label-group">
+                  <MonitorDown size={18} strokeWidth={2.1} aria-hidden="true" />
                   <span>{install.downloadRunner}</span>
                 </span>
-                <Download size={16} />
+                <Download size={16} aria-hidden="true" />
               </a>
 
               <a
@@ -139,11 +139,11 @@ export function InstallSection({ content, release }: InstallSectionProps) {
                 rel="noopener noreferrer"
                 className="btn btn-secondary"
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                  <Smartphone size={18} strokeWidth={2} />
+                <span className="btn-label-group">
+                  <Smartphone size={18} strokeWidth={2} aria-hidden="true" />
                   <span>{install.downloadAndroid}</span>
                 </span>
-                <Download size={16} />
+                <Download size={16} aria-hidden="true" />
               </a>
             </div>
 
@@ -201,11 +201,10 @@ export function InstallSection({ content, release }: InstallSectionProps) {
               role="tabpanel"
               id={`panel-install-${activeTab}`}
               aria-labelledby={`tab-install-${activeTab}`}
-              className="tab-panel-animate"
-              style={{ display: 'flex', flexDirection: 'column', flex: 1 }}
+              className="tab-panel-animate install-panel-body"
             >
               <p className="install-tab-desc">
-                <strong style={{ color: 'var(--accent)', marginRight: 8 }}>{activeConfig.badge}</strong>
+                <strong className="install-tab-badge">{activeConfig.badge}</strong>
                 {activeConfig.description}
               </p>
 
