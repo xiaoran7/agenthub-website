@@ -1,0 +1,138 @@
+/* ==========================================================================
+   AgentHub Website — Hover-triggered Animated Icons (`icon-motion.css`)
+   Restrained, parent-container triggered, independent-path Lucide SVG motion.
+   Opt-in under `prefers-reduced-motion: no-preference`; hover gated to
+   `(hover: hover)` to avoid mobile sticky-hover, paired with `:focus-visible`.
+   ========================================================================== */
+
+:is(
+  .icon-btn,
+  .btn,
+  .all-releases-link,
+  .milestones-link,
+  .capture-inspect-btn,
+  .copy-btn,
+  .approval-reset-btn
+) svg.lucide {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .icon-btn,
+    .btn,
+    .all-releases-link,
+    .milestones-link,
+    .capture-inspect-btn,
+    .copy-btn,
+    .approval-reset-btn
+  ) svg.lucide {
+    --im: 0;
+  }
+
+  :is(
+    .icon-btn,
+    .btn,
+    .all-releases-link,
+    .milestones-link,
+    .capture-inspect-btn,
+    .copy-btn,
+    .approval-reset-btn
+  ):not(:disabled):not([aria-disabled='true']):focus-visible svg.lucide {
+    --im: 1;
+  }
+
+  @media (hover: hover) {
+    :is(
+      .icon-btn,
+      .btn,
+      .all-releases-link,
+      .milestones-link,
+      .capture-inspect-btn,
+      .copy-btn,
+      .approval-reset-btn
+    ):not(:disabled):not([aria-disabled='true']):hover svg.lucide {
+      --im: 1;
+    }
+  }
+
+  /* Base compositor transition for targeted Lucide sub-paths */
+  svg.lucide:is(
+    .lucide-sun,
+    .lucide-moon,
+    .lucide-arrow-right,
+    .lucide-arrow-up-right,
+    .lucide-download,
+    .lucide-copy,
+    .lucide-expand,
+    .lucide-rotate-ccw
+  ) :is(path, rect) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Sun: disc stays anchored; 8 rays rotate cleanly around viewBox center */
+  svg.lucide-sun > path {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+    transform: rotate(calc(var(--im, 0) * 22deg));
+  }
+
+  /* Moon: gentle crescent tilt */
+  svg.lucide-moon > path {
+    transform: rotate(calc(var(--im, 0) * -10deg));
+  }
+
+  /* Directional CTA arrows */
+  svg.lucide-arrow-right > path {
+    transform: translateX(calc(var(--im, 0) * 1.8px));
+  }
+
+  svg.lucide-arrow-up-right > path {
+    transform: translate(calc(var(--im, 0) * 1.6px), calc(var(--im, 0) * -1.6px));
+  }
+
+  /* Download: tray (2nd path) stays rock solid; shaft (1st) + head (3rd) drop together */
+  svg.lucide-download > path:nth-of-type(1),
+  svg.lucide-download > path:nth-of-type(3) {
+    transform: translateY(calc(var(--im, 0) * 1.6px));
+  }
+
+  /* Copy: front card & back page separate subtly */
+  svg.lucide-copy > rect {
+    transform: translate(calc(var(--im, 0) * 0.9px), calc(var(--im, 0) * -0.9px));
+  }
+
+  svg.lucide-copy > path {
+    transform: translate(calc(var(--im, 0) * -0.6px), calc(var(--im, 0) * 0.6px));
+  }
+
+  /* Expand (Lightbox inspect): 4 corners expand radially along diagonals */
+  svg.lucide-expand > path:nth-of-type(1),
+  svg.lucide-expand > path:nth-of-type(3) {
+    transform: translate(calc(var(--im, 0) * 1.1px), calc(var(--im, 0) * 1.1px));
+  }
+
+  svg.lucide-expand > path:nth-of-type(2),
+  svg.lucide-expand > path:nth-of-type(4) {
+    transform: translate(calc(var(--im, 0) * 1.1px), calc(var(--im, 0) * -1.1px));
+  }
+
+  svg.lucide-expand > path:nth-of-type(5),
+  svg.lucide-expand > path:nth-of-type(6) {
+    transform: translate(calc(var(--im, 0) * -1.1px), calc(var(--im, 0) * 1.1px));
+  }
+
+  svg.lucide-expand > path:nth-of-type(7),
+  svg.lucide-expand > path:nth-of-type(8) {
+    transform: translate(calc(var(--im, 0) * -1.1px), calc(var(--im, 0) * -1.1px));
+  }
+
+  /* Approval demo reset: gentle counter-clockwise turn */
+  svg.lucide-rotate-ccw > path {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+    transform: rotate(calc(var(--im, 0) * -45deg));
+  }
+}
