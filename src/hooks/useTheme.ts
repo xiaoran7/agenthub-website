@@ -20,7 +20,11 @@ function applySchemeMeta(value: 'light' | 'dark' | 'light dark'): void {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<ThemeMode>(() => readActiveScheme());
+  const [theme, setTheme] = useState<ThemeMode>('light');
+
+  useEffect(() => {
+    setTheme(readActiveScheme());
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((current) => {

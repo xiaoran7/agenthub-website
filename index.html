@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#176650" />
     <script>
       try {
         var stored = localStorage.getItem('color-scheme');
@@ -12,17 +13,68 @@
         }
       } catch (_) {}
     </script>
-    <title>AgentHub — Continue Your Official AI Coding Agents From Anywhere</title>
+    <title>AgentHub — Self-Hosted Remote Control Plane for Claude Code, Codex &amp; AI Coding Agents</title>
     <meta
       name="description"
-      content="Open-source, self-hosted remote continuation and control plane for Claude Code, OpenAI Codex, Antigravity, and ACP v1 plugins. Single-binary Rust runner, Tailnet/LAN failover, remote usage & MCP insights, Web PWA & native Android."
+      content="Open-source (MIT), self-hosted remote continuation and control plane for Claude Code, OpenAI Codex, Antigravity 2.0, Claude Desktop, DeepSeek, and SHA-256 ACP v1 plugins (Gemini CLI, Grok Build, ZCode). ~13.5 MB Rust runner, 0 inbound ports, Tailnet/LAN failover, multi-PC usage &amp; MCP insights, Web PWA &amp; native Android."
     />
-    <meta property="og:title" content="AgentHub — Remote Control Plane for Official AI Coding Agents" />
+    <meta
+      name="keywords"
+      content="AgentHub, Claude Code remote control, Claude Code Remote Control alternative, OpenAI Codex remote UI, Antigravity remote, Gemini CLI remote, self-hosted AI coding agent, ACP v1 plugins, mobile PWA, Android AI coding app, Rust daemon, Tailscale Serve"
+    />
+    <meta name="author" content="Tanner" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://agenthub.tannerlab.xyz/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs Context Index"
+      href="https://agenthub.tannerlab.xyz/llms.txt"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs Full Technical Reference"
+      href="https://agenthub.tannerlab.xyz/llms-full.txt"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AgentHub" />
+    <meta property="og:url" content="https://agenthub.tannerlab.xyz/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta
+      property="og:title"
+      content="AgentHub — Self-Hosted Remote Control Plane for Claude Code, Codex &amp; AI Coding Agents"
+    />
     <meta
       property="og:description"
-      content="Preview live desktop agents, approve redacted diffs, browse remote workspaces, and inspect multi-PC usage & MCP capabilities from Web PWA or native Android. Outbound-only, zero API keys uploaded, MIT licensed."
+      content="Continue Claude Code, OpenAI Codex, Antigravity, and ACP v1 plugins from Web PWA or native Android. ~13.5 MB Rust runner, 0 inbound ports, Tailnet failover, multi-PC token &amp; MCP insights, MIT licensed."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://agenthub.tannerlab.xyz/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AgentHub desktop Web Remote cockpit and native Android live Antigravity interface"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AgentHub — Self-Hosted Remote Control Plane for Official AI Coding Agents"
+    />
+    <meta
+      name="twitter:description"
+      content="Open-source (MIT) alternative to vendor-locked remote coding control. Monitor live desktop sessions, approve redacted diffs, and inspect multi-PC token usage &amp; MCP servers from Web PWA or Android."
+    />
+    <meta name="twitter:image" content="https://agenthub.tannerlab.xyz/og-cover.png" />
+
     <link rel="icon" type="image/png" href="./icons/agenthub-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,9 +82,160 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://agenthub.tannerlab.xyz/#website",
+            "url": "https://agenthub.tannerlab.xyz/",
+            "name": "AgentHub",
+            "description": "Official website for AgentHub — open-source, self-hosted remote continuation and control plane for official AI coding agents.",
+            "inLanguage": ["en", "zh-CN"],
+            "publisher": {
+              "@type": "Person",
+              "name": "Tanner",
+              "url": "https://github.com/xiaoran7"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://agenthub.tannerlab.xyz/#software",
+            "name": "AgentHub",
+            "alternateName": ["AgentHub Remote", "agenthub-runner"],
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "AI Coding Agent Remote Control Plane",
+            "operatingSystem": "Windows, macOS, Linux, Android, Web",
+            "softwareVersion": "2.8.39",
+            "datePublished": "2026-10-18",
+            "dateModified": "2026-12-06",
+            "url": "https://agenthub.tannerlab.xyz/",
+            "downloadUrl": "https://github.com/xiaoran7/agenthub/releases/latest",
+            "codeRepository": "https://github.com/xiaoran7/agenthub",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Tanner",
+              "url": "https://github.com/xiaoran7"
+            },
+            "image": "https://agenthub.tannerlab.xyz/og-cover.png",
+            "screenshot": [
+              "https://agenthub.tannerlab.xyz/media/web-desktop-dark.png",
+              "https://agenthub.tannerlab.xyz/media/android-antigravity-light.png",
+              "https://agenthub.tannerlab.xyz/media/runner-usage.png"
+            ],
+            "sameAs": [
+              "https://github.com/xiaoran7/agenthub",
+              "https://github.com/xiaoran7/agenthub-plugins",
+              "https://github.com/xiaoran7/agenthub-website",
+              "https://github.com/xiaoran7/agent-nexus"
+            ],
+            "description": "Open-source (MIT), self-hosted remote continuation and multi-machine control plane for official AI coding agents including Claude Code, OpenAI Codex, Google Antigravity 2.0, Claude Desktop, DeepSeek Harness, and SHA-256 verified ACP v1 plugins (Gemini CLI, Grok Build, ZCode).",
+            "featureList": [
+              "Single-binary Rust daemon (~13.5 MB RSS) with zero inbound workstation ports",
+              "Native protocol support for Claude Code, OpenAI Codex (--codex-shared), Antigravity 2.0, Claude Desktop, and DeepSeek Harness",
+              "SHA-256 verified ACP protocolVersion 1 plugin registry (Gemini CLI, Grok Build, ZCode)",
+              "Zero-intrusion live desktop preview with single-writer host_generation fencing",
+              "Tailnet / LAN automatic multi-path failover to self-hosted HTTPS Relay",
+              "Static Web PWA (~8.4 MiB Nginx) and native Kotlin Jetpack Compose Android app",
+              "Cross-PC Token spend, cache hit rate, 53-week heatmaps, and secret-scrubbed MCP/Skills/Hooks insights",
+              "Redacted <=64 KiB approval diffs, ws-* path obfuscation, fs_guard remote folder browser, and zero API key upload"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://agenthub.tannerlab.xyz/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why use AgentHub instead of raw SSH, tmux, or Termux on mobile?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Terminal multiplexers cram 120-column ANSI streams onto a 6-inch screen and make reviewing diffs or approving tool prompts painful. AgentHub speaks each agent's structured protocol directly, delivering zero-intrusion live previews, merged activity cards, redacted red/green diffs, cross-host Active Now approval triage, remote folder browsing, and lock-screen redacted alerts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to run a public Gateway server or PostgreSQL to self-host AgentHub?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No external database is required: one Docker Compose stack with Node 22 built-in SQLite is enough for public remote access. If your devices share a Tailnet, you can run Tailscale Serve privately with zero public ports. For local-only runtime discovery, ACP plugins, and usage analytics, run agenthub-runner web with no server at all."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which official AI coding agents are supported by AgentHub?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "AgentHub ships 5 core native slots: Google Antigravity 2.0 (agy), OpenAI Codex (with optional --codex-shared loopback hub), Claude Code, Claude Desktop, and DeepSeek Harness. Additional runtimes such as Gemini CLI, Grok Build, ZCode, and custom adapters plug in via SHA-256 verified ACP protocolVersion 1 plugins manageable from Web or Android."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I monitor multi-PC Token usage, costs, and MCP/Skills from my phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Remote Insights aggregates multi-PC and per-host spend, net tokens, subagent rollups, accurate cache hit rates, emerald activity heatmaps, and secret-scrubbed MCP, Skills, and Hooks inventories directly in Android and Web, preloaded via Gateway SQLite SWR caching with offline snapshot fallback."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does opening a running desktop session from mobile interrupt my workstation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every supported engine opens in non-intrusive read-only ConnectMode.PREVIEW first, even while Antigravity or Claude is actively generating on your desktop. Write takeover triggers only when you send a follow-up prompt, protected by host_generation fencing and automatic idle lease reclaim."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does AgentHub handle switching between Wi-Fi, Tailnet, and mobile data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both agenthub-runner and the Android app support multi-endpoint routing (preferred_gateways / fallbackGatewayBase). They probe private Tailnet or LAN routes first, fail over to a public HTTPS Relay in seconds when off-network, and return to the low-latency primary path automatically without dropping confirmed turns."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://agenthub.tannerlab.xyz/#howto",
+            "name": "How to self-host AgentHub and control Claude Code or OpenAI Codex from Web or Android",
+            "description": "Deploy AgentHub's pure-SQLite Docker Compose Gateway and connect your workstation Rust runner with zero inbound ports.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Clone AgentHub and configure gateway secret",
+                "text": "Clone https://github.com/xiaoran7/agenthub.git, copy deploy/docker.env.selfhost.example to deploy/docker.env, set chmod 600, and configure AGENT_PULSE_LOGIN_RATE_LIMIT_SECRET with a 32-byte random base64url key."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Start the pure-SQLite Docker Compose stack",
+                "text": "Run docker compose --env-file deploy/docker.env -f deploy/docker-compose.selfhost.yml up -d --build to launch the unified Gateway API and ~8.4 MiB static Nginx Web PWA behind HTTPS or Tailscale Serve."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Pair workstation agenthub-runner and mobile client",
+                "text": "Run agenthub-runner daemon on your workstation (optionally with --preferred-server for Tailnet priority and --codex-shared for shared Codex CLI), then open the Web PWA or native Android APK."
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

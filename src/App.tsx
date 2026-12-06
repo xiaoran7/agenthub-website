@@ -16,8 +16,11 @@ import type { Locale, ShowcaseImage } from './types/content';
 
 const LOCALE_STORAGE_KEY = 'agenthub-site-locale';
 
-function readInitialLocale(): Locale {
+function readPreferredLocale(): Locale {
+  if (typeof window === 'undefined') return 'en';
   try {
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    if (queryLang === 'zh' || queryLang === 'en') return queryLang;
     const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
     if (stored === 'zh' || stored === 'en') return stored;
   } catch {
@@ -27,23 +30,34 @@ function readInitialLocale(): Locale {
 }
 
 export function App() {
-  const [locale, setLocale] = useState<Locale>(() => readInitialLocale());
+  const [locale, setLocale] = useState<Locale>('en');
   const { theme, toggleTheme } = useTheme();
   const release = useLatestRelease();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  useEffect(() => {
+    const preferred = readPreferredLocale();
+    if (preferred !== 'en') {
+      setLocale(preferred);
+    }
+  }, []);
+
   const content = locale === 'zh' ? contentZh : contentEn;
+
+  const handleLocaleChange = (nextLocale: Locale) => {
+    setLocale(nextLocale);
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
     document.title = content.meta.title;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', content.meta.description);
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-    } catch {
-      // Ignore storage errors
-    }
   }, [locale, content.meta.description, content.meta.title]);
 
   const allShowcaseImages = useMemo<ShowcaseImage[]>(() => {
@@ -75,14 +89,14 @@ export function App() {
       <Navbar
         content={content}
         locale={locale}
-        onLocaleChange={setLocale}
+        onLocaleChange={handleLocaleChange}
         theme={theme}
         onToggleTheme={toggleTheme}
         version={release.version}
         releaseUrl={release.releaseUrl}
       />
 
-      <main>
+      <main id="main-content">
         <HeroSection content={content} />
         <TopologySection content={content} />
         <FeaturesSection content={content} />

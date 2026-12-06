@@ -1,5 +1,6 @@
 import { EyeOff, Fingerprint, KeyRound, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { SiteContent } from '../types/content';
+import { ComparisonSection } from './ComparisonSection';
 
 interface SecurityFaqSectionProps {
   content: SiteContent;
@@ -44,6 +45,8 @@ export function SecurityFaqSection({ content }: SecurityFaqSectionProps) {
           </div>
         </div>
       </section>
+
+      <ComparisonSection content={content} />
 
       <section id="faq" className="section">
         <div className="container">

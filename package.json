@@ -6,7 +6,7 @@
   "description": "Official promotional website for AgentHub — The Unified Remote Continuation & Control Plane for Official AI Agents",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-ssr.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc -b --noEmit"
   },

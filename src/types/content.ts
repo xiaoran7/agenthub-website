@@ -46,6 +46,7 @@ export interface SiteContent {
     features: string;
     showcase: string;
     security: string;
+    compare: string;
     faq: string;
     github: string;
     getStarted: string;
@@ -210,6 +211,22 @@ export interface SiteContent {
       title: string;
       body: string;
     }>;
+  };
+  comparison: {
+    index: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    caption: string;
+    columns: [string, string, string, string, string];
+    rows: Array<{
+      feature: string;
+      agenthub: string;
+      claudeRemote: string;
+      ossRelays: string;
+      tmuxSsh: string;
+    }>;
+    footnote: string;
   };
   faq: {
     index: string;

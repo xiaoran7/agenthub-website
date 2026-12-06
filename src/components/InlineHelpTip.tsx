@@ -69,8 +69,8 @@ export function InlineHelpTip({ tip }: InlineHelpTipProps) {
         aria-expanded={expanded}
         {...({
           interestfor: tipId,
-          popovertarget: tipId,
-          popovertargetaction: 'show',
+          popoverTarget: tipId,
+          popoverTargetAction: 'show',
         } as Record<string, string>)}
       >
         <HelpCircle size={13} strokeWidth={2.2} aria-hidden="true" />

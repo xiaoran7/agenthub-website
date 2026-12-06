@@ -8,6 +8,7 @@ Official promotional website for **[AgentHub](https://github.com/xiaoran7/agenth
 ## Highlights
 
 - **Editorial Mint Light & Forest Dark Dual Theme**: Defaults to AgentHub's Mint Light (`#F3F8F5` + `#176650`) with one-click switching to Forest Dark (`#0B0F0D` + `#8EE5A1`) backed by native CSS `color-scheme` and `light-dark()`.
+- **Build-Time Static Prerendering (SSG) & SEO / GEO / AEO Ready**: Prerenders full semantic HTML (`~80 KB` index), embeds `@graph` JSON-LD (`SoftwareApplication`, `WebSite`, `FAQPage`, `HowTo`), includes a container-query responsive comparison matrix, and publishes `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, and a 1200×630 `/og-cover.png`.
 - **Bilingual (EN / 简体中文)**: Defaults to English for GitHub / Show HN audiences with instant persistent Simplified Chinese switching.
 - **Up-to-Date v2.8.39 Coverage**: Highlights Tailnet/LAN multi-path auto-failover, universal zero-intrusion live preview, `--codex-shared` loopback sharing, Remote Insights (multi-PC usage, heatmaps & secret-scrubbed MCP/Skills/Hooks on Android & Web), unified "Active Now" hub, Acrylic Glass & dynamic wallpapers, `fs_guard` remote folder browser, and ACP `protocolVersion: 1` plugins.
 - **Interactive Hero Stage**: Live clickable remote permission approval demo (`Approve`, `Deny`, `Interrupt`, `Replay`).

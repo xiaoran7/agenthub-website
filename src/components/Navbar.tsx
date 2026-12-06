@@ -43,6 +43,7 @@ export function Navbar({
     { href: '#features', label: content.nav.features },
     { href: '#showcase', label: content.nav.showcase },
     { href: '#security', label: content.nav.security },
+    { href: '#compare', label: content.nav.compare },
     { href: '#faq', label: content.nav.faq },
   ];
 

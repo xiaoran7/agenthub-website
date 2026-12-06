@@ -13,8 +13,8 @@ const REPO = 'xiaoran7/agenthub';
 const RELEASES_BASE = `https://github.com/${REPO}/releases`;
 
 const FALLBACK_RELEASE: ReleaseInfo = {
-  version: 'v2.8.10',
-  publishedAt: '2026-11-26',
+  version: 'v2.8.39',
+  publishedAt: '2026-12-05',
   releaseUrl: `${RELEASES_BASE}/latest`,
   androidApkUrl: `${RELEASES_BASE}/latest`,
   windowsRunnerUrl: `${RELEASES_BASE}/latest`,
