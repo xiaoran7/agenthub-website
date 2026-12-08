@@ -4,6 +4,7 @@ import {
   Check,
   Copy,
   Download,
+  FileCheck2,
   MonitorDown,
   Smartphone,
   Terminal,
@@ -122,8 +123,9 @@ export function InstallSection({ content, release }: InstallSectionProps) {
             <div className="download-stack">
               <a
                 href={release.windowsRunnerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={release.isDirectHosted ? release.windowsRunnerFile : undefined}
+                target={release.isDirectHosted ? undefined : '_blank'}
+                rel={release.isDirectHosted ? undefined : 'noopener noreferrer'}
                 className="btn btn-primary"
               >
                 <span className="btn-label-group">
@@ -135,8 +137,9 @@ export function InstallSection({ content, release }: InstallSectionProps) {
 
               <a
                 href={release.androidApkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={release.isDirectHosted ? release.androidApkFile : undefined}
+                target={release.isDirectHosted ? undefined : '_blank'}
+                rel={release.isDirectHosted ? undefined : 'noopener noreferrer'}
                 className="btn btn-secondary"
               >
                 <span className="btn-label-group">
@@ -144,6 +147,27 @@ export function InstallSection({ content, release }: InstallSectionProps) {
                   <span>{install.downloadAndroid}</span>
                 </span>
                 <Download size={16} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="download-aux-links">
+              <a
+                href={release.checksumsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="release-aux-link"
+              >
+                <FileCheck2 size={14} strokeWidth={1.9} aria-hidden="true" />
+                <span>{install.checksumsLink}</span>
+              </a>
+              <a
+                href={release.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="release-aux-link"
+              >
+                <span>{install.githubMirrorLink}</span>
+                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </a>
             </div>
 
@@ -234,7 +258,7 @@ export function InstallSection({ content, release }: InstallSectionProps) {
                             </button>
                           </div>
                           <div className="code-box-scroll">
-                            <pre>
+                            <pre role="region" aria-label={item.title} tabIndex={0}>
                               <code>{item.command}</code>
                             </pre>
                           </div>

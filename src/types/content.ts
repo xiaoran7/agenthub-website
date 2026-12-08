@@ -247,6 +247,8 @@ export interface SiteContent {
     releaseNotesLink: string;
     downloadAndroid: string;
     downloadRunner: string;
+    checksumsLink: string;
+    githubMirrorLink: string;
     allAssetsLink: string;
     checksumNote: string;
     specsTitle: string;

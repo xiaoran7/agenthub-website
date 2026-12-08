@@ -45,13 +45,35 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .download-stack .btn {
   width: 100%;
   justify-content: space-between;
   padding-inline: 20px;
+}
+
+.download-aux-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+}
+
+.release-aux-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.release-aux-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .btn-label-group {

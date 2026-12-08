@@ -4,7 +4,9 @@
 
 - Official Website: https://agenthub.tannerlab.xyz/
 - Main Repository: https://github.com/xiaoran7/agenthub
-- Latest Releases (Windows x64 Runner + Signed Android APK + SHA-256): https://github.com/xiaoran7/agenthub/releases
+- Direct Downloads (v2.8.66 Windows x64 Runner + Signed Android APK + SHA-256): https://agenthub.tannerlab.xyz/#install
+- Direct Release Manifest (JSON): https://agenthub.tannerlab.xyz/releases/latest.json
+- GitHub Releases Mirror: https://github.com/xiaoran7/agenthub/releases
 - Official ACP v1 Plugin Registry: https://github.com/xiaoran7/agenthub-plugins
 - Companion Multi-Agent Concurrency Guard: https://github.com/xiaoran7/agent-nexus
 - Full Technical Reference for Deep Retrieval: https://agenthub.tannerlab.xyz/llms-full.txt
