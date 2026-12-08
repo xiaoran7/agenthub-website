@@ -47,7 +47,8 @@ server {
     }
 
     location ^~ /releases/ {
-        alias /var/www/agenthub-releases/;
+        root /var/www/agenthub-site;
+        try_files $uri =404;
         default_type application/octet-stream;
         add_header Cache-Control "public, max-age=86400, no-transform" always;
         add_header Strict-Transport-Security "max-age=31536000" always;
@@ -55,6 +56,7 @@ server {
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
         location ~* \.(?:apk|zip|exe)$ {
+            try_files $uri =404;
             default_type application/octet-stream;
             add_header Content-Disposition "attachment" always;
             add_header Cache-Control "public, max-age=86400, no-transform" always;
@@ -64,6 +66,7 @@ server {
         }
 
         location ~* \.(?:txt|json)$ {
+            try_files $uri =404;
             charset utf-8;
             add_header Cache-Control "no-cache" always;
             add_header Strict-Transport-Security "max-age=31536000" always;
