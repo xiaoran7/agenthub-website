@@ -33,7 +33,7 @@ npm run build
 
 Deploy `dist/` to any static host:
 - **Nginx / OpenResty**: Copy `dist/` to your site root and adapt [deploy/openresty.conf.example](deploy/openresty.conf.example).
-- **GitHub Pages**: Push to `main` — [.github/workflows/pages.yml](.github/workflows/pages.yml) builds and publishes `dist/` automatically.
+- Pushes to `main` run the [website build](.github/workflows/pages.yml). To publish `dist/`, enable GitHub Pages with GitHub Actions as the source and run the workflow manually.
 
 ## License
 
