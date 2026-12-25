@@ -108,10 +108,12 @@ External CLI coding agents integrate cleanly via zero-dependency line-delimited 
 
 ## 6. Deployment & Usage Recipes
 
+Download the Runner and Android APK from the [release page](https://github.com/xiaoran7/agenthub/releases) and verify the published SHA-256 manifest. For remote access, bind each workstation to the deployed gateway using a one-time code, then use that gateway in the Web or Android client. The local `web` command does not require a gateway. Advanced `daemon` CLI use requires explicit Codex binary, workspace and device identity parameters; see `agenthub-runner daemon --help`.
+
 ### A. Zero-Server Local Mode (Local Console, Usage Ledger & ACP Plugins)
 ```bash
-agenthub-runner web      # Token-protected local dashboard at http://127.0.0.1:4200
-agenthub-runner daemon   # Background headless runner & tray (~13.5 MB RSS)
+agenthub-runner web      # Starts the local daemon and token-protected console at port 4200.
+# Optional: agenthub-runner web --codex-shared
 ```
 
 ### B. Self-Hosted Full Remote Stack (Docker Compose, Zero External DB)
@@ -129,7 +131,7 @@ docker compose --env-file deploy/docker.env -f deploy/docker-compose.selfhost.ym
 tailscale serve --https=3443 http://127.0.0.1:3000
 
 # On each dev workstation (prefers private Tailnet/LAN with automatic public Relay failover):
-agenthub-runner daemon --preferred-server https://your-gateway.ts.net:3443 --codex-shared
+agenthub-runner web --preferred-server https://your-gateway.ts.net:3443 --codex-shared
 ```
 
 ### D. Building & Verifying From Source (Node >= 22, Rust 2024)
